@@ -1,0 +1,30 @@
+Nomor Inventaris : BOS-INS-004
+
+Nama Koleksi	 : Teleskop Bamberg
+
+Tahun Pemasangan : 1929
+
+Deskripsi Koleksi : Teleskop Bamberg termasuk jenis teleskop refraktor yang ada di Observatorium Bosscha, dengan diameter lensa 0,37 m dan panjang fokus 7 m. Teleskop ini berada pada sebuah gedung beratap setengah silinder dengan atap geser yang dapat bergerak maju-mundur untuk membuka atau menutup. Karena bentuk bangunannya, jangkauan teleskop ini hanya terbatas untuk pengamatan benda langit dengan jarak zenit 60
+
+
+Spesifikasi Koleksi : Diameter lensa : 37 cm
+Panjang Fokus :	700 cm
+Fokus Rasio :	f/18,9
+Alat Tambahan :	filter matahari
+
+Link Video YouTube : https://youtu.be/QPvZh2Ee9Ac?si=01znuJwg6oTihuaT
+
+
+sql injection
+
+Username: ' OR '1'='1
+pw : percobaan123
+
+tambah koleksi
+
+Nomor Inventaris : TEST-XSS
+
+Nama Koleksi	 : <script>alert('Tes XSS')</script>
+
+Tahun Pemasangan : 2026
+instrumen

@@ -1,84 +1,52 @@
+
+<?php
+date_default_timezone_set('Asia/Jakarta');
+
+$jam_buka = 9;
+$jam_tutup = 16;
+
+$hari_ini = (int) date('N');
+$jam_sekarang = (int) date('G');
+
+$daftar_hari = [
+    1 => 'Senin',
+    2 => 'Selasa',
+    3 => 'Rabu',
+    4 => 'Kamis',
+    5 => 'Jumat',
+    6 => 'Sabtu',
+    7 => 'Minggu'
+];
+
+$nama_hari = $daftar_hari[$hari_ini];
+$waktu_sekarang = date('H.i');
+
+if ($hari_ini == 6 || $hari_ini == 7) {
+    $status = 'Tutup';
+    $keterangan = 'Kunjungan umum hanya Senin sampai Jumat';
+    $kelas = 'tutup';
+} elseif ($jam_sekarang >= $jam_buka && $jam_sekarang < $jam_tutup) {
+    $status = 'Buka';
+    $keterangan = 'Kunjungan umum sedang dilayani';
+    $kelas = 'buka';
+} else {
+    $status = 'Tutup';
+    $keterangan = 'Di luar jam operasional 09.00 - 16.00 WIB';
+    $kelas = 'tutup';
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="id">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Observatorium Bosscha</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
+        <link rel="stylesheet" href="css/style.css">    </head>
     <body>
 
-        <!--Navbar-->
-        <header>
-            <div class="header-content">
-            <div class="logo">
-                <img src="https://bosscha.itb.ac.id/img/logo.svg" alt="Logo ITB" width="50" height="50">
-            </div>
-            <nav>
-                <a href="Beranda_observatorium.html">Beranda</a>
-                <a href="Galeri.html">Galeri</a>
-                <a href="Panduan.html">Panduan</a>
-                <a href="Kontak.html">Kontak</a>
-            </nav>
-
-        <!--sidebar-->
-                <button class="sidebar" onclick="toggleSidebar()">☰</button>    
-            <aside class="sidebar" id="sidebar">
-                <h2>Filter Koleksi</h2>
-
-                <div class="filter-group">
-                    <h3>Kategori</h3>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="teleskop">
-                        Teleskop
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="pelat-kaca">
-                        Pelat Kaca
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="sejarah">
-                        Sejarah & Tokoh
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="terbitan">
-                        Terbitan & Edukasi
-                    </label>
-                </div>
-
-                <div class="filter-group">
-                    <h3>Jenis Media</h3>
-
-                    <label>
-                        <input type="checkbox" name="media" value="foto">
-                        Foto
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="media" value="artikel">
-                        Artikel
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="media" value="video">
-                        Video
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="media" value="pdf">
-                        PDF / Dokumen
-                    </label>
-                </div>
-
-            <button class="filter-button" onclick="applyFilter()">Terapkan Filter</button>                
-            <button class="reset-button" onclick="resetFilter()">Reset Filter</button>
-            </aside>
-            </div>
-        </header>
+       <?php include 'header.php'; ?>
      
      <main>
 
@@ -95,10 +63,17 @@
     <div class="hero-content">
 
         <!-- KOLOM PENCARIAN -->
-        <section class="search-section">
-            <input type="text" placeholder="Cari...">
-            <button onclick="search()">Cari</button>
-        </section>
+        <form class="search-section" action="Instrumen_Dokumentasi_Astronomi.php" method="GET">
+
+            <input
+                type="text"
+                name="kata-kunci"
+                placeholder="Cari nama koleksi..."
+            >
+
+            <button type="submit">Cari</button>
+
+        </form>
 
         <!-- HEADLINE -->
         <div class="hero-text">
@@ -134,7 +109,7 @@
 
                     <h2>Instrumen & Dokumentasi Astronomi</h2>
                     <p>Pelajari tentang instrumen dan dokumentasi astronomi yang digunakan di Observatorium Bosscha.</p>
-                    <a href="Instrumen_Dokumentasi_Astronomi.html">Lihat Koleksi<span>-></span></a>
+                    <a href="Instrumen_Dokumentasi_Astronomi.php">Lihat Koleksi<span>-></span></a>
                 </div>
             </article>
 
@@ -149,7 +124,7 @@
 
                     <h2>Digitalisasi Pelat Kaca (Astrofotografi)</h2>
                     <p>Jelajahi koleksi digitalisasi pelat kaca yang digunakan untuk astrofotografi di Observatorium Bosscha.</p>
-                    <a href="Artikel_Liputan_Digitalisasi_PelatKaca.html">Lihat Koleksi<span>-></span></a>
+                    <a href="Artikel_Liputan_Digitalisasi_PelatKaca.php">Lihat Koleksi<span>-></span></a>
                 </div>
             </article>
 
@@ -164,7 +139,7 @@
 
                     <h2>Terbitan Ilmiah & Dokumen Edukasi Publik (Arsip Digital)</h2>
                     <p>Temukan terbitan ilmiah dan dokumen edukasi publik yang tersedia dalam arsip digital.</p>
-                    <a href="Terbitan_Ilmiah_Dokumen_Edukasi_Publik.html">Lihat Koleksi<span>-></span></a>
+                    <a href="Terbitan_Ilmiah_Dokumen_Edukasi_Publik.php">Lihat Koleksi<span>-></span></a>
                 </div>
             </article>
 
@@ -180,7 +155,7 @@
 
                     <h2>Dokumentasi Sejarah & Tokoh (Foto & Teks)</h2>
                     <p>Telusuri dokumentasi sejarah dan tokoh terkait Observatorium Bosscha melalui foto dan teks.</p>
-                    <a href="Dokumentasi_Sejarah_Tokoh.html">Lihat Koleksi<span>-></span></a>
+                    <a href="Dokumentasi_Sejarah_Tokoh.php">Lihat Koleksi<span>-></span></a>
                 </div>
 
             </article>
@@ -198,17 +173,43 @@
 
         </section>
 
-        <!--JAM OPERASIONAL-->
-        <section class="operational-hours">
-            <h2>Jam Operasional</h2>
-            <p>Observatorium Bosscha buka untuk kunjungan umum pada hari Senin hingga Jumat, pukul 09.00 - 16.00 WIB.</p>
+        
+        <section class="status-operasional">
+            <h2>Status Jam Operasional</h2>
+            <p class="status-subtitle">
+                Layanan kunjungan umum Observatorium Bosscha
+            </p>
+
+            <div class="status-card <?php echo $kelas; ?>">
+                <div class="status-utama">
+                    <p>SAAT INI</p>
+                    <h3><?php echo $status; ?></h3>
+                    <span><?php echo $keterangan; ?></span>
+                </div>
+
+                <div class="status-detail">
+                    <div>
+                        <small>HARI</small>
+                        <strong><?php echo $nama_hari; ?></strong>
+                    </div>
+
+                    <div>
+                        <small>JAM SEKARANG</small>
+                        <strong><?php echo $waktu_sekarang; ?> WIB</strong>
+                    </div>
+
+                    <div>
+                        <small>JAM OPERASIONAL</small>
+                        <strong>Senin–Jum, 09.00–16.00</strong>
+                    </div>
+                </div>
+            </div>
         </section>
+
         
     </main>
     <!--FOOTER-->
-    <footer>
-        <p>&copy; 2026 Observatorium Bosscha. ║ Aulya Rahma ║ 250911726053.</p>
-    </footer>
+    <?php include 'footer.php'; ?>
 
     </body>
 </html>

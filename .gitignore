@@ -1,0 +1,16 @@
+
+# File konfigurasi lokal
+koneksi.php
+.env
+
+# File sementara
+*.log
+.DS_Store
+Thumbs.db
+
+# Folder aplikasi tambahan
+vendor/
+node_modules/
+koneksi.php
+tes_koneksi.php
+cek_koneksi.php

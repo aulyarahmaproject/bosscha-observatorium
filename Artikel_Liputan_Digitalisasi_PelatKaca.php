@@ -4,83 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Artikel Liputan Digitalisasi Pelat Kaca</title>
-        <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">    
     </head>
 
      <body>
 
         <!--JUDUL WEBSITE-->
-        <header>
-            <div class="header-content">
-            <div class="logo">
-                <img src="https://bosscha.itb.ac.id/img/logo.svg" alt="Logo ITB" width="50" height="50">
-            </div>
-            <nav>
-                <a href="Beranda_observatorium.html">Beranda</a>
-                <a href="Galeri.html">Galeri</a>
-                <a href="Panduan.html">Panduan</a>
-                <a href="Kontak.html">Kontak</a>
-            </nav>
+              <?php include 'header.php'; ?>
 
-
-                <button class="sidebar" onclick="toggleSidebar()">☰</button>           
-            <aside class="sidebar" id="sidebar">
-                <h2>Filter Koleksi</h2>
-
-                <div class="filter-group">
-                    <h3>Kategori</h3>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="teleskop">
-                        Teleskop
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="pelat-kaca">
-                        Pelat Kaca
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="sejarah">
-                        Sejarah & Tokoh
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="kategori" value="terbitan">
-                        Terbitan & Edukasi
-                    </label>
-                </div>
-
-                <div class="filter-group">
-                    <h3>Jenis Media</h3>
-
-                    <label>
-                        <input type="checkbox" name="media" value="foto">
-                        Foto
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="media" value="artikel">
-                        Artikel
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="media" value="video">
-                        Video
-                    </label>
-
-                    <label>
-                        <input type="checkbox" name="media" value="pdf">
-                        PDF / Dokumen
-                    </label>
-                </div>
-
-            <button class="filter-button" onclick="applyFilter()">Terapkan Filter</button>                
-            <button class="reset-button" onclick="resetFilter()">Reset Filter</button>
-            </aside>
-            </div>
-        </header>
-     
 
     <main>
 
@@ -157,102 +88,70 @@
 
 
         <!-- TAHAPAN DIGITALISASI -->
+        
+<!-- TAHAPAN DIGITALISASI -->
         <section class="process-section">
 
             <div class="section-heading">
-
                 <p>PROSES DIGITALISASI</p>
 
-                <h2>
-                    Dari Pelat Kaca Menjadi Data Digital
-                </h2>
+                <h2>Dari Pelat Kaca Menjadi Data Digital</h2>
 
                 <p>
                     Digitalisasi tidak hanya dilakukan dengan memindai
                     pelat. Setiap tahap dilakukan agar informasi dan
                     kondisi koleksi tetap dapat dipertahankan.
                 </p>
-
             </div>
-
 
             <div class="process-flow">
 
-                <div class="process-step">
-
-                    <h3>Identifikasi</h3>
-
+                <details class="process-step">
+                    <summary>01. Identifikasi</summary>
                     <p>
                         Mencatat informasi pelat seperti tanggal
                         pengamatan, objek yang diamati, dan teleskop
                         yang digunakan.
                     </p>
+                </details>
 
-                </div>
-
-
-                <span class="arrow">→</span>
-
-
-                <div class="process-step">
-
-                    <h3>Pemeriksaan</h3>
-
+                <details class="process-step">
+                    <summary>02. Pemeriksaan</summary>
                     <p>
                         Memeriksa kondisi fisik pelat dan menangani
                         debu atau kotoran dengan hati-hati.
                     </p>
+                </details>
 
-                </div>
-
-
-                <span class="arrow">→</span>
-
-
-                <div class="process-step">
-
-                    <h3>Scanning</h3>
-
+                <details class="process-step">
+                    <summary>03. Scanning</summary>
                     <p>
                         Memindai pelat menggunakan perangkat yang
-                        mampu menghasilkan gambar digital beresolusi tinggi.
+                        mampu menghasilkan gambar digital
+                        beresolusi tinggi.
                     </p>
+                </details>
 
-                </div>
-
-
-                <span class="arrow">→</span>
-
-
-                <div class="process-step">
-
-                    <h3>Pengolahan</h3>
-
+                <details class="process-step">
+                    <summary>04. Pengolahan</summary>
                     <p>
                         Mengolah hasil pemindaian agar gambar dan
                         informasi objek dapat digunakan kembali.
                     </p>
+                </details>
 
-                </div>
-
-
-                <span class="arrow">→</span>
-
-
-                <div class="process-step">
-
-                    <h3>Penyimpanan</h3>
-
+                <details class="process-step">
+                    <summary>05. Penyimpanan</summary>
                     <p>
                         Menyimpan hasil digitalisasi dan memberikan
                         metadata agar koleksi mudah ditemukan.
                     </p>
-
-                </div>
+                </details>
 
             </div>
 
         </section>
+
 
 
         <!-- VIDEO -->
@@ -362,9 +261,7 @@
 
 
     </main>
-    <footer>
-        <p>&copy; 2026 Observatorium Bosscha. ║ Aulya Rahma ║ 250911726053.</p>  
-    </footer>
+    <?php include 'footer.php'; ?>
 
 
     </body>
